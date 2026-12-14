@@ -1,0 +1,487 @@
+---
+title: "Big Data Analytics in R&D"
+author: "Robert A. Stevens, CFA"
+date: "Friday, November 07, 2014"
+output: word_document
+---
+
+Presented at the 2014 Business Analytics Symposium, Loras College, March 27, 2014.
+
+
+Thank you to Loras for the opportunity to speak, and thank you for attending.  I'd like to share my thoughts on Big Data Analytics in an R&D context.  And I appreciate the opportunity to document and test my ideas on this subject.
+
+But this is just my perspective based on my experiences and role in an R&D organization; others will have different opinions.  Never rely on a sample size of one, unless the standard deviation is really, really small, which in this case it isn't.
+
+I hope what I'm about to say is common knowledge - maybe in an uncommon context (mine) - but at the same time I hope it is novel, because if you already know what I'm about to say, you might get bored.
+
+And as a CFA Charterholder, I'm obligated to notify you that I do not own any shares in any company that is a subject in this presentation, except possibly assets held in a mutual fund managed by Fidelity. 
+
+# Disclaimer
+
+**The information, views, and opinions contained in this presentation are those of the author and do not necessarily reflect the views and opinions of John Deere**
+
+Before we get started, I want to make it clear that these are just my thoughts, not my employer John Deere's position.
+
+When the government does something embarrassing, they call it CLASSIFIED; when business does something embarrassing, we call it CONFIDENTIAL.
+
+I need to try my best to avoid revealing CONFIDENTIAL information.  And if I tell you that I can't talk about something, you can also assume it's probably embarrassing.
+
+Having said that, I would have liked to name this talk "The Trials and Tribulations of Trying to Do Big Data Analytics in R&D," but the MIGHT be perceived as being negative and embarrassing.
+
+So, while I can't share any John Deere or customer data and analysis with you, I'll try to make this as engaging and thought provoking for you as I can.
+
+# Outline = Favorite Quotes
+
+1. "when you cannot express it in numbers, your knowledge is of a meagre and unsatisfactory kind"
+2. "it takes all the running you can do, to keep in the same place"
+3. "The future is already here - it's just not evenly distributed"
+4. "The essence of strategy is the timing of the sunk cost commitment"
+5. "Americans can always be counted on to do the right thing..."
+
+I've structured this talk around some of my favorite quotes.  These keep popping in my head, often on a daily basis, and sometimes they help me realize that I'm not going crazy, reminding me that others have already had similar experiences in different contexts.
+
+Now, if there are any students in the room, let's do a pop quiz to see how well you've learned. what, no students?  Well, let's just make this interactive.
+
+Who said the 1st/2nd/3rd/4th/5th quote?
+
+I will briefly introduce the person to whom these quotes are attributed in each section of my talk, and I'll try my best to show the relevance to Big Data Analytics in R&D.
+
+# "when you cannot express it in numbers, your knowledge is of a meagre and unsatisfactory kind"
+
+"I often say that when you can measure what you are speaking about, and express it in numbers, you know something about it; but **when you cannot express it in numbers, your knowledge is of a meagre and unsatisfactory kind**; it may be the beginning of knowledge, but you have scarcely, in your thoughts, advanced to the stage of science, whatever the matter may be."
+
+This quote by Lord Kelvin somehow morphed into "You cannot manage what you cannot measure" by Six Sigma advocates (and falsely attributed to Kelvin?  I can't find that he said anything like that); but as Dr. Deming warned us "the most important numbers are unknown and unknowable" and you can be lead astray by relying solely on numbers to manage your business - you should be guided by a theory, and the prediction that results from that theory.
+
+The last part of the quote is what interests me, suggesting that to advance our science and technology we often need to advance our measurement system, at least to start the journey.
+
+# What is Analytics?  Turning Data into Decisions
+
+[insert graphic]
+
+I'd like to start with my view of Analytics, because I don't see much of it being practiced.  I define it as the successive application of information technology, statistics, and decision sciences to turn data into actionable information that solves a business problem.  Most importantly, you need to do something:  make a decision that reallocates resources and impacts the system that generated the data.
+
+Remember:  "It's not the figures themselves. It's what you do with them that matter." [2] 
+
+# The Road to Earlier Discovery and Shorter Decision Cycles
+
+[insert graphic]
+
+In "The Road to Earlier Discovery and Shorter Decision Cycles", the word "Discovery" is important.  I often have discussions with colleagues about Data Mining and Big Data versus Little Data, and I find where we disagree it's because in their framework they are using data to verify a hypothesis while I'm trying to use data to discover new relationships.  Also, when I talk about IT, it's only in the context of Big Data Analytics (BDA); we will still need lots of IT for traditional business functions.  Let me be clear:  I'm not suggesting we minimize those resources.
+
+* Today: BDA is primarily IT focused (and it seems to begin and end with SQL):  We should begin to enhance the value of IT resources by adding Statistics and Decision Sciences resources
+
+* Transition: More resources for Statistics and Decision Sciences:  IT capabilities improve and costs drop; use Data Mining to discover relationships; Decision Sciences start to drive IT and Statistics, e.g. what data we collect, store, keep, and analyze (beginning with the end in mind)
+
+* Vision: In the future, BDA will be primarily Decision focused:  Low cost, automated IT; Machine Learning to automate statistics; Humans spend most of their time on decisions, framing them, modeling them, and programming computers to maximize them, especially in real-time
+
+How long will this journey take? I've been told it took FEA/CFD 20 years to get to where they are today. Let's hope we can accelerate our rate of progress.
+
+# Big Data in R&D at John Deere
+
+Primarily machine data:  CAN and GPS 
+- Volume:  immeasurable 
+- Velocity:  fast and furious 
+- Variety:  nothing is the same 
+- Value:  TBD 
+
+In my job, most of the data is generated by the machines we sell, either CAN or GPS data, where CAN = Controller Area Network.  In terms of the 4Vs:
+
+- Volume: Immeasurable, but we don't keep most because we cannot afford to; the more we can afford to keep, the more we will keep
+
+- Velocity: Ranges from 30 minutes (JDLink); 10 milliseconds to 1 second (MGDL); 100,000 per second (eDAQ)
+
+- Variety: Most perplexing because nothing is the same, as we have different sampling rates; the same thing with different names; and different things with same name
+
+- Value: TBD, because that's my job
+
+Unfortunately, in R&D all Statistical and Decision Science work is done on PCs.  My goal is to move Statistical and Decision Science work off of PCs and onto a server (like it was when I started in the 1980s), and I've spent as least the last 2 years investigating and participating in Big Data Studies/Solutions:  IBM Netezza with Revolution R, IBM BigInsights (Hadoop) with R (requires JAQL), SAP HANA with R, Cloudera/Hortonworks Hadoop with R, Linux cluster with Hadoop, R, RHIPE, BigR., Savvis Cloud???  And consequently, I get invited to IT meetings that I never did before because nobody knows what R is.  [Our original strategy was to select ONE (the Highlander approach), but now "we" realize there must be a Big Data Ecosystem (a.k.a. System of Systems).]
+
+## "it takes all the running you can do, to keep in the same place"
+
+The Red Queen's race is an incident that appears in Lewis Carroll's Through the Looking-Glass and involves the Red Queen, a representation of a Queen in chess, and Alice constantly running but remaining in the same spot.
+
+"Well, in our country," said Alice, still panting a little, "you'd generally get to somewhere else - if you run very fast for a long time, as we've been doing."
+
+"A slow sort of country!" said the Queen.  "Now, here, you see, **it takes all the running you can do, to keep in the same place**. If you want to get somewhere else, you must run at least twice as fast as that!" [3]
+
+Have you heard this before?  Does it bring back memories?
+
+Mathematicians and statisticians seem to frequently quote Lewis Carroll, probably because he was a mathematics professor at Oxford.  But, boy, does he look sad.
+
+I assume you've read Alice in Wonderland or have seen a movie adaptation of it, but what about Through the Looking-Glass?  Based on this quote, it seems very interesting, but I have to admit I do not remember reading the book or seeing the movie, yet I know the quote from somewhere.
+
+Regardless, I think this quote is very relevant to Big Data.
+
+# The Problem/Opportunity
+
+[insert graphic]
+
+Big Data is both a problem and an opportunity.  It is a problem because it represents a gap between where we are now and where we want to be; it is an opportunity to gain competitive advantage if can monetize the data faster, better or cheaper than our competitors.
+
+The big pink circle represents all the data generated in a given population.  The much smaller green circle represents the sample of data captured and stored (forever - because we might need it someday).  And the tiny blue circle represents the amount of data analyzed [BTW, one of my favorite Dr. Seuss books/movies is Horton Hears a Who!:  "Boil that dust speck" (tiny dot).  I sometimes feel like that's my job.]
+
+Is anyone familiar with the DIKW = Data-Information-Knowledge-Wisdom-Pyramid [4]?  Just think about all the Information, Knowledge, and Wisdom we could generate if we analyzed more data.  For example, if we could just capture and store all of the messages from one combine for a whole year and analyze the traffic between the controllers, we might better understand the inner workings of the combine's "brain," just like a human brain, but it's much simpler.
+
+# Ideally, if nothing changes.
+
+[insert graphic]
+
+Now, imagine an ideal world where nothing changes.  We could map out a journey from the present to a vision of the future where we increase our capacity for capturing and storing more data and increase our capability to analyze more data until we can capture, store and analyze most of it (maybe not 100%).
+
+What do you think about that?  Do you have any reactions?  Can you see where I'm going with this?
+
+# But the data generated might grow faster than we can manage
+
+[insert graphic]
+
+Unfortunately, the data generated might grow faster than our ability to mange it.  That is, the sizes of circles are getting bigger and bigger all the time.
+
+Ever hear of "The Internet of Things"?  When is that supposed to happen?
+
+If we stuck to the roadmap on the previous slide with the implied growth in data capture and storage capacity and analysis capability, we would still have a HUGE gap (problem) between what is available and what we can do with it.
+
+# So, maybe we should try to do something like this.
+
+[insert graphic]
+
+So, we probably need to temper our expectations, acknowledge we will never get close to analyzing 100% of the data, and develop strategies that account for this possibility.
+
+Now, do you see the relevance of the *Through the Looking-Glass* quote to Big Data Analytics: "If you want to get somewhere else, you must run at least twice as fast as that!"?  We need to run faster and faster just to stay in place in terms of the proportion of available date we can analyze.  And if we want to increase the proportion we analyze, then we need to run at least twice as fast as that!
+
+Note:  one potential cost savings of this approach is that the more data we analyze and turn into information, the less data we need to keep, because we will be confident we squeezed the last drop of information out of it.  Then we can discard more data, unlike the current practice of keeping the (raw) data forever, collecting e-DustTM, because we don't have the resources to analyze it, and buy new servers to store it, like buying a new house just to store all the junk we accumulate.
+
+# A Solution:  Data Science
+
+Data Science is a solution to the problem and opportunity.  While the Web is full of discussions arguing definitions and semantics, this popular Venn diagram graphic created by Drew Conway is a good starting point: 
+
+![Figure X.  Data Science Venn Diagram](DataScience.png)
+Figure X.  Data Science Venn Diagram
+
+Conway defines Data Science as the intersection of Hacking Skills, Math & Statistics Knowledge, and Substantive Expertise and provides more details on his blog posting [5].  One of the first things he states is that "none is discipline specific," and then he provides some interesting thoughts on intersections of just two sets:  Machine Learning, Traditional Research and Danger Zone!
+
+While I appreciate the importance of all three domains, I wonder whether this is practical or feasible, especially in a corporate setting, where people spend years learning their own functional area and applying their craft to it. Few people have expertise in a particular technologies used in a specific machine form, and it is very rare to find anyone with expertise in all of them.  And then to find an individual that also possesses adequate Hacking Skills and Math & Statistics Knowledge is nearly impossible.  At least I haven't encountered those people.  And it's even more problematic in R&D, where you only have a job there because you have Substantive Expertise in one area, and it's unlikely you could be highly competent in all three domains.
+
+# Data Science in R&D
+
+1. Multidisciplinary Investigations (25%) 
+2. Models and Methods for Data (20%) 
+3. Computing with Data (15%) 
+4. Pedagogy (15%) 
+5. Tool Evaluation (5%) 
+6. Theory (20%)
+
+Bill Cleveland wrote the article listed in the footnote [6], and it was intended for universities, but he also stated his proposal applies to government research labs and corporate research organizations.  Cleveland proscribed 6 areas of focus:
+
+-	Multidisciplinary Investigations: data analysis collaborations in a collection of subject matter areas.
+
+-	Models and Methods for Data: statistical models; methods of model building; methods of estimation and distribution based on probabilistic inference.
+
+-	Computing with Data: hardware systems; software systems; computational algorithms.
+
+-	Pedagogy: curriculum planning and approaches to teaching for elementary school, secondary school, college, graduate school, continuing education, and corporate training.
+
+-	Tool Evaluation: surveys of tools in use in practice, surveys of perceived needs for new tools, and studies of the processes for developing new tools.
+
+-	Theory: foundations of data science; general approaches to models and methods, to computing with data, to teaching, and to tool evaluation; mathematical investigations of models and methods, of computing with data, of teaching, and of evaluation.
+
+I continually find more supporting evidence why this is appropriate for Big Data Analytics in a R&D setting, and I'll have some more to say about this later.
+
+# "The future is already here - it's just not evenly distributed"
+
+"The future is already here - it's just not evenly distributed" is a quote from William Gibson, a science fiction writer [7].  I find it interesting to go back in recent history to remind me how much and how fast things change - or not.  In December of 2003 I was working on an MBA degree while working full-time at John Deere.  Just looking at that the cover of the Economist, we were worried about the world economy, thought good news was coming, and were concerned about "salvaging" the Iraq War.
+
+This quote tells me we don't need to do much scenario planning and rely on science fiction to imagine possibilities; instead, we can just look around us and catch glimpses of the future.  Google is a great example.  We might all be Google-ized someday.
+
+# CERN:  Solving the Mysteries of the Universe with Big Data [8]
+
+The Large Hadron Collider Computing Challenge
+
+*	Data volume 
+    +	High rate, large number of channels, 4 experiments 
+    +	15 PetaBytes of new data each year -> 30 PB in 2013 
+
+*	Overall compute power 
+    +	Event complexity, Nb. events, thousands users 
+    + 200 k cores -> 350 k cores
+    +	45 PB of disk storage -> 150 PB Storage
+
+Another glimpse of the future is the CERN in Switzerland.  Anyone know the story of why that even exists and why it's in Switzerland?  Regardless, there will probably be several Nobel prizes awarded in the next 10, 20, 30... years for their recent success with the "God" particle.
+
+Anyway, the CERN has been doing Big Data and Big Data Analytics in Research and software development for many years.  The values reported on this slide are astounding to me, and they are just getting started.  They must be making a TON of money and envision even bigger profits later on, right???
+ 
+# The Scientific Method [9]
+1. Formulation of a question
+2. Hypothesis
+3. Prediction
+4. Testing
+5. Analysis
+
+[create graphic showing looping]
+
+Now, what is the CERN doing?  They are doing something invented in the 18th-century, The Scientific Method, by using a physics theory to generate a hypothesis, make a prediction, design an experiment to test that hypothesis, analyze the data, determine to reject or fail to reject the null hypothesis, and THEN go back and analyze the data in depth to see if there is anything they did not expect to find - search for anomalies in their data (as Thomas Kuhn and other Scientific Philosophers have written about long ago).
+
+I rarely - if ever - see evidence of this in practice.  My personal observation is that:
+
+-	Managers and engineers spend a lot of time in Steps 1 and 2 and conduct experiments or look for data to prove they are correct; and if the data doesn't confirm their hypothesis, it must be bad data and they want new, better data that confirms they are correct
+
+-	Statisticians spend a lot of time at Step 5 and let the data and analysis suggest questions and hypotheses, and don't care what the answer is as long as they get more data to analyze
+
+But what interests me is the transition from Step 5 back to Step 1:  what did the analysis show that inspired more questions.  My prediction is that someday we will explicitly plan, budget and follow steps 1 through 5 to complete this circuit to discover new knowledge.
+
+# "The essence of strategy is the timing of the sunk cost commitment"
+
+Let's switch to some basic economic and business concepts and relate them to Big Data Analytics in R&D.
+
+"The essence of strategy is the timing of the sunk cost commitment" keeps popping in my head [10].  Professor Mahoney did a good job of imprinting that in my brain when he was my Strategic Management instructor.
+
+Professor Mahoney also introduced me to real options thinking, which probably should be an area of research for Big Data Analytics and several talks on the subject.
+
+[For example, open source software continually evolves due to crowd sourcing, giving you more features, so they give you more value in a real options scenario.  Real options are also available with Cloud computing because you can scale them according to your project's needs, even killing them when the project is over, which, if we did a good job, should happen fairly soon, like within a year.  Try to do that with a server you spent $100K, $1 million or even $20 million purchasing.]
+
+[recreate graphic]
+
+Figure 7.1:  The Demand Curve of an Individual Household [11]
+
+What happens to Q as P approaches 0?
+-	Change "Household" to "Firm"
+-	Change "chocolate" to "software"
+-	Now what happens to Q as P approaches 0?
+-	How could that happen in a Big Data Analytics, R&D context?
+
+This graphic shows the household demand curve for chocolate bars demanded at each price.  As the price increases, people purchase less; as the price decreases, people purchase more.  What happens when the price approaches zero?  So, as a thought experiment, change "household" to "Firm" and change "Chocolate" to "software."  Now what happens?
+
+How could that happen in a Big Data Analytics context?  My answer:  Open source (free) software.   So, everyone is using open source software, right?  Why not?  Why are you spending money for something that is free?
+
+As I stated at the beginning of the talk, opinions very.  My opinion is that this variance can be also be explained by other economic concepts:
+
+- Principal-Agent Problem, e.g. Empire-building: In the old days, that meant adding staff to increase your org chart; now managers add expensive, proprietary hardware and software (and staff to run them) to increase their budget and span of control. [12, 13]
+
+- Moral Hazard Problem, e.g. Asking and accepting advice from the same people whose career and career path depend on the answer they provide.
+
+# The One-Day MBA
+
+[recreate graphic and equation]
+
+F0 = Sunk cost investment
+
+- Assuming Ft does not decrease* for t > 0, what happens to NPV as F0 approaches 0?
+- How could that happen in a Big Data Analytics, R&D context?
+- What are the implications for strategy?
+
+
+If there was such as thing as a 1-day MBA, it would probably focus on cash flows, DCF, and NPV.   F0 is the sunk cost investment - you don't get it back.  And, by Mahoney's definition, its timing is the essence of strategy.  As another thought experiment, image that the future cash flows do not decrease (I put an asterisk there, which I'll explain after I give my answer), what happens to NPV as F0 goes to zero?  How could that happen in a Big Data Analytics in R&D context?  My answer:  again, open source software + Data-as-a-Service (Daas), e.g. Cloud computing - pay as you go, there is no up-front investment (turns a capital expenditure into an operational expense).
+
+Now, regarding the asterisk, with open source software, I will argue that these products are superior because their creators are not constrained by business case ROI/NPV analyses, unlike proprietary software developers.  Therefore, Fi might even increase, because they are continually adding features at no extra cost (other than learning curve costs), so they continually give more benefits. 
+ 
+So, what are the implications for strategy, given the essence of strategy is the TIMING of the sunk cost investment?  To me, this eliminates the need for strategy!  Just do it as soon as you can (and realize the learning options).  And if it doesn't work, kill it.  There are no sunk capital costs to worry about and only a relatively small operational expense gets consumed.
+
+# Avoid Sunk Cost Commitments and Vendor Lock-in with Open Source
+
+-	Apache: Hadoop, Hive, Mahout, Pig, Spark [14]
+-	GRASS GIS [15]
+-	Java + Cassandra [16]
+-	Julia [17]
+-	Perl [18]
+-	Python [19]
+-	R + RHIPE [20]
+-	Scala + Scalding [21]
+-	SQL + PostGIS [22, 23]
+
+[insert/recreate graphic]
+
+Therefore we should avoid sunk cost commitments and vendor lock-in with open source software and DaaS and Cloud computing, and this is even more critical for R&D projects that are funded for one year (with an implicit option to renew if we find something valuable).  And we can't spend a year developing a data management system; we need one in place when the data collection starts and then we don't need it anymore once the analysis is completed.  IT, on the other hand, builds systems that are intended to last for many years and will typically spend a year planning and budgeting, a year designing, and a year implementing - much longer than a typical R&D project is intended to last.  But even outside of R&D, the technology is changing so rapidly that it's probably a wise decision to avoid vendor lock-in.
+
+That rotating spiral is supposed to represent the spiral/agile approach used in R&D, not hypnotize you into switching to open source software.  As I said before, I do own stock in the companies mentioned unless they are included in one of my mutual funds.  And most products listed are not offered by publically traded companies; that's the whole point of open source community crowd sourcing approach.
+ 
+# "Americans can always be counted on to do the right thing..."
+
+"...after they have exhausted all other possibilities." [24]
+
+Also famous for:
+
+* "We shall never surrender" [25]
+
+* "Peace in our time" (Chamberlain)
+
+And many others relevant to The War on Data.
+
+At the beginning of my talk, I stated that I would have liked to have named this talk "The Trials and Tribulations of Trying to Do Big Data Analytics in R&D," but that MIGHT be perceived as being negative.  First and foremost, JD's R&D organization has no IT budget for Big Data, and so we have to beg and borrow resources from IT to do any Big Data Analytics.  Churchill's quote gives me hope that this too shall pass.  The key point for me is that there is both good and bad to our typical "American" approach.
+
+-	The Good:  Innovation comes from trying to do things faster, cheaper, or better rather than the old tried and true way.
+
+-	The Bad:  We waste time and often find ourselves at the same place we would have been if we had done it right in the first place.
+
+So, my strategy is to exhaust possibilities faster!
+
+Churchill also inspires hope and optimism with quotes like:  "We shall never surrender" and "peace in our time" (quoting Chamberlain) with IT, and suggests we are fighting The War on Data [26].  Let's hope it's more successful than The War on Drugs.  
+
+And Churchill reminds me of George Orwell's book *Animal Farm*:  "All animals are equal, but some animals are more equal than others." [27] We need a meritocracy; otherwise, we risk demoralization when we reward the wrong people. [28]
+
+# Tips for winning The War on Data
+
+[insert graphic]
+
+Think of Cleveland's 6 elements of Data Science in R&D as a holistic system with synergies when you apply them together.  In addition to the additive main effects, there are multiplicative effects from 2-, 3-, 4-, 5- and 6-way interactions.
+
+1. Teamwork: Be part of a project team that needs data analysis skills.  This tends to reveal data analysis problems that require innovative solutions.
+
+2. Statistics: Apply basic statistical approaches to the project's data, model the data and check the diagnostics/residuals.  You will often surprise your teammates.
+
+3. Partner with IT: Learn the IT technology options that are available to capture, store and process the project's data.  Also understand what variables and codes are available.  Sometimes those contain pieces of the puzzle.
+
+4. Learn-Do-Teach: Figure out ways to process and analyze the project's data, apply them, and then teach your teammates what you learned so they can help you interpret the results.  Also teach your colleagues what you did so they can understand its value and apply it elsewhere.
+
+5. Replenish your "Toolbox": Remember, "If the only tool in your toolbox is a hammer, all your problems will look like nails" - they are not (e.g. MARS, ACE, AVAS, FDA, and Bayesian).
+
+6. Math: You can quickly get up to speed by learning the math that generates your data or models the data for your project, and sometimes you might even learn more than people who have been working in that domain for years (e.g. inventory, GPS).
+
+# Pop Quiz
+
+What are the 3 most important things in Real Estate?
+1.	Location
+2.	Location
+3.	Location
+
+What are the 3 most important things in Statistics?
+1.	Look at the data
+2.	Look at the data
+3.	Look at the data
+
+... especially for Big Data Analytics:
+1.	Look at the data before you analyze it:  Exploratory Data Analysis (EDA)
+2.	Look at the data while you analyze it:  model diagnostics
+3.	Look at the data after you analyze it:  visualization and communication
+
+So, once again, for the students out there - or the life-long learners - here's a Pop Quiz.
+
+What are the 3 most important things in Real Estate? Location, Location, Location.
+
+Now that I've conditioned your response, what are the 3 most important things in Statistics?  Look at the data, Look at the data, Look at the data.
+
+ 
+While this is true for all statistical analysis, it is especially important for Big Data Analytics, because it's hard to see irregularities with so much data in many dimensions.  We should:
+
+- Look at the data before we analyze it, a.k.a. Exploratory Data Analysis (EDA)
+
+- Look at the data while we analyze it to check model diagnostics
+
+- And then look at the data after we analyze for visualization and communication methods to help others "consume" our results
+
+# Other Survival Tips
+
+*	Visualization and Communication
+    + Tools:  R & Rmd, Ggobi, Tableau, ArcGIS/GRASS
+    + Presentations:  Tell them 3X, 5Ws
+
+*	Collaboration:  working as a team
+    + File and code version control
+    + Google's R Style Guide
+
+*	Reproducible Research best practices
+    +	Avoid errors by Potti at Duke [29] and Rogoff & Reinhart at Harvard [30]
+
+Other survival tips relating to teamwork are visualization and communication, collaboration, and Reproducible Research.
+
+A good graph generates questions and a bad graph generates silence, and you want questions.  There are lots of tools that help others "consume" your results, like R, R Markdown, Ggobi, Tableau, ArcGIS/GRASS.  And when you present them, try the "tell them 3 times" technique (agenda, content, and summary).  Also stick to the basics of Journalism, the 5Ws:  Who, What, Where, When, Why.
+ 
+When collaborating with teammates, we often need to share data and code, and so we need to be concerned about version control, using tools like Subversion and GitHub, and agree to location, file and variable naming conventions.  I like Google's R Style Guide, and figure if it's good enough for Google, it should be good enough for the rest of us.  They are our guides to the future, after all.
+
+Minimize the time relearning what you or others already did by learning and applying Reproducible Research best practices.  This is critical for Big Data Analytics where we need to learn to write scripts and avoid point-and-click and drag and drop applications like Excel and Windows Explorer.  Otherwise, we might commit similar errors like Potti at Duke and Rogoff & Reinhart at Harvard.
+
+# Summary = Favorite Quotes
+
+1. "when you cannot express it in numbers, your knowledge is of a meagre and unsatisfactory kind"
+2. "it takes all the running you can do, to keep in the same place"
+3. "The future is already here - it's just not evenly distributed"
+4. "The essence of strategy is the timing of the sunk cost commitment"
+5. "Americans can always be counted on to do the right thing..."
+
+In summary, we covered Big Data Analytics in an R&D context, around themes suggested by these 5 quotes.
+
+Here's a bonus quote by George Santanya that has kept me somewhat saner for many, many years.
+
+"Those who cannot remember the past are condemned to repeat it." [31]
+- George Santayana
+
+My parting shot:  Deming's First Theorem is "Nobody gives a hoot about profit" [32] - if they did, they'd look for better ways of making them, such as lower costs with open source software and DaaS/Cloud computing.  So why don't "we"?
+
+If we have time, I have a rhetorical question that we can discuss later:  What would a shareholder or an Wall Street analyst think if they found out you spent 10X, 20X, 100X. for hardware or software instead of an inexpensive Linux Cluster or a Cloud service with open source software that offered the same or even more benefits?
+
+Speaking of Linux Clusters, how are analysis software licenses priced?  Consequently, open source software is becoming more popular because we cannot afford the alternatives much longer.  Economics wins in the end.
+
+# Acknowledgements
+
+Thank you to Google and Wikipedia for helping me create this presentation.
+
+And once again, thank you to Loras for inviting me and to you for attending.
+
+Do you have any questions?  I'll answer any question; you just might not like my answers.
+
+# References
+
+[1] http://en.wikiquote.org/wiki/William_Thomson
+
+[2] from Kendall & Stuart *Advanced Theory of Statistics Vol.2* and Ascher & Feingold *Repairable Systems Reliability*
+
+[3] http://en.wikipedia.org/wiki/Red_Queen's_race
+
+http://en.wikipedia.org/wiki/Lewis_Carroll
+
+[4] http://en.wikipedia.org/wiki/DIKW_Pyramid
+
+[5] http://www.dataists.com/2010/09/the-data-science-venn-diagram
+
+[6] "Data Science: An Action Plan for Expanding the Technical Areas of the Field of Statistics", *ISI Review*, 69, 21-26. W. S. Cleveland, 2001.
+http://www.stat.purdue.edu/~wsc/papers/datascience.pdf
+
+[7] William Gibson, quoted in The Economist, December 4, 2003
+
+[8] http://openlab.web.cern.ch/sites/openlab.web.cern.ch/files/presentations/Jarp_Big_Data_Boston_final.pdf (09/12/13)
+
+[9] http://en.wikipedia.org/wiki/Scientific_method
+
+[10] Verbal communication during UIUC MBA Strategic Management class
+
+[11] http://catalog.flatworldknowledge.com/bookhub/reader/2992?e=coopermicro-ch07_s01
+
+[12] http://en.wikipedia.org/wiki/Principal%E2%80%93agent_problem
+
+[13] http://en.wikipedia.org/wiki/Empire-building
+
+[14] http://www.apache.org/
+
+[15] http://grass.osgeo.org/
+
+[16] http://www.java.com/
+
+[17] http://julialang.org/
+
+[18] http://www.perl.org/
+
+[19] http://www.python.org/
+
+[20] http://cran.us.r-project.org/
+
+[21] http://scala-lang.org/
+
+[22] http://www.mysql.com/
+
+[23] http://www.postgresql.org/
+
+[24] http://www.quotedb.com/quotes/2313
+
+[25] https://en.wikipedia.org/wiki/Winston_churchill
+
+[26] Gelman & Palko
+
+[27] http://en.wikipedia.org/wiki/Animal_Farm
+
+[28] Putt's Law
+
+[29] http://en.wikipedia.org/wiki/Anil_Potti
+
+[30] http://en.wikipedia.org/wiki/Reinhart-Rogoff
+
+[31] http://en.wikiquote.org/wiki/George_Santayana
+
+[32] http://blog.deming.org/2013/01/nobody-gives-a-hoot-about-profit/
